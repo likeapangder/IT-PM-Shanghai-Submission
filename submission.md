@@ -22,10 +22,6 @@
 
 ## 1. User Roles & Core Scenarios
 
-### Why Three Roles?
-
-In a single-store MVP, Guest is a state (unauthenticated customer), not a separate role. Super Admin is unnecessary until the team scales beyond one admin. In a marketplace model we'd split Merchant from Operations Staff, but that's out of scope here.
-
 ### Role Definitions
 
 | Role | Goal | Core Scenarios |
@@ -48,7 +44,7 @@ In a single-store MVP, Guest is a state (unauthenticated customer), not a separa
 
 ### Key Cross-Role Conflict
 
-**Cancel vs. Ship race condition**: A customer clicks "Cancel" at the same moment Operations Staff clicks "Ship." Both actions are valid from each role's perspective, but the system can only honour one. This requires optimistic locking on order status — whoever writes first wins, and the second action is rejected with a clear message.
+**Cancel vs. Ship race condition**: A customer clicks "Cancel" at the same moment Operations Staff clicks "Ship." Both actions are valid from each role's perspective, but the system can only honour one. Thus, whoever writes first wins, and the second action is rejected with a clear message.
 
 ### Permission Matrix (MVP)
 
@@ -100,17 +96,17 @@ In a single-store MVP, Guest is a state (unauthenticated customer), not a separa
 | **Order Management** | P0 | Ops Staff must view and process incoming orders. Without this, orders stay at PAID and nothing ships. Also feeds the customer-facing Order Detail (P1). |
 | **Shipment Management** | P0 | P0 as functionality embedded in Order Management — a "Mark as Shipped" button + tracking number field. A dedicated module with logistics provider integration is P1. |
 | **User Management** | P1 | At launch with 2-3 staff, pre-created accounts with identical permissions are sufficient. Role-based access control becomes necessary when the team grows. |
-| **Data Dashboard** | P2 / P1 | P2 as a built-in dashboard UI. P1 as a basic reporting capability — a shared spreadsheet or simple SQL queries to track GMV, order count, and payment success rate. |
+| **Data Dashboard** | P1 | P1 as a basic reporting capability — a shared spreadsheet or simple SQL queries to track GMV, order count, and payment success rate. P2 as a built-in dashboard UI.|
 
 ### Capability vs. Module
 
-Several Admin features are **P0 as capabilities but P1 as dedicated modules**:
+To keep the MVP lean, several Admin features are built as **bare-bones capabilities** first, before evolving into **dedicated modules** in later iterations. This phasing applies across different priority levels:
 
-| Feature | P0 (MVP capability) | P1 (dedicated module) |
-|---------|---------------------|----------------------|
-| SKU / Inventory | Set stock per SKU, decrement on sale | Low-stock alerts, batch import, warehouse sync |
-| Shipment | "Mark Shipped" button + tracking field | Logistics API integration, auto-labels, multi-package |
-| Data Dashboard | SQL queries / shared spreadsheet | Built-in dashboard with charts, alerts, real-time panel |
+| Feature | Lean Capability | Dedicated Module |
+|---------|-----------------|------------------|
+| **SKU / Inventory** | **(P0)** Set stock per SKU, decrement on sale | **(P1)** Low-stock alerts, batch import, warehouse sync |
+| **Shipment** | **(P0)** "Mark Shipped" button + tracking field | **(P1)** Logistics API integration, auto-labels, multi-package |
+| **Data Dashboard** | **(P1)** SQL queries / shared spreadsheet | **(P2)** Built-in UI with charts, alerts, real-time panel |
 
 This pattern keeps the MVP lean while acknowledging that each area will need a full module post-launch.
 
