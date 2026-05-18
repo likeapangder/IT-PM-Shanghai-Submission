@@ -445,14 +445,12 @@ Walk-through: First check passes (status is ON_SALE). Second check passes (skuSt
 
 ### Q4. What additional checks should be added?
 
-| Check | Reason |
-|-------|--------|
-| **User login status** | Only authenticated users should be able to place orders. |
-| **Delivery address validation** | An order cannot be shipped without a valid address. |
-| **Purchase limit per user** | Some products restrict quantity per customer (e.g., flash sales limited to 2 per person). |
-| **buyCount validity** | Ensure buyCount is a positive integer (> 0, no decimals, no negative values). |
-| **Price verification** | Confirm the price the customer sees matches the current backend price to prevent stale-price exploits. |
-| **Payment method availability** | Ensure at least one valid payment method is available for the customer's region. |
+| Check | Reason (Aligned with MVP Strategy) |
+|-------|------------------------------------|
+| **Contact & Address Validation** | Since the MVP supports **guest checkout** (Login is P1), we do *not* check login status. Instead, we validate that a phone/email and shipping address are provided so we can fulfill the order. |
+| **buyCount Validity (Data Type)** | Prevent logic bugs by ensuring `buyCount` is a strictly positive integer (> 0, no decimals, no negative values). |
+| **Price Verification** | As defined in the checkout PRD, the system must fetch the current backend price. If it differs from the cart cache, submission halts until the customer accepts the new price. |
+| **Transaction Quantity Limit** | The prompt suggests "purchase limit per user," but with guest checkout, user-level tracking is unreliable. A better MVP check is a max quantity *per transaction* (e.g., cap at 50 units) to prevent inventory hoarding. |
 
 ---
 
