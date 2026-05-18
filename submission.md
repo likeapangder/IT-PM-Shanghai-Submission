@@ -498,39 +498,39 @@ Not allowed in: PENDING_PAYMENT (cancel instead), CANCELLED, REFUNDING, REFUNDED
 
 ```
                          ┌─────────────────┐
-                         │ PENDING_PAYMENT  │
+                         │ PENDING_PAYMENT │
                          └────────┬────────┘
                                   │
                     ┌─────────────┼─────────────┐
-                    │ payment     │ timeout /    │
-                    │ success     │ user cancels │
-                    ▼             ▼              │
+                    │ payment     │ timeout /   │
+                    │ success     │ user cancels│
+                    ▼             ▼             │
                ┌────────┐   ┌───────────┐       │
                │  PAID  │   │ CANCELLED │       │
                └───┬────┘   └───────────┘       │
-                   │                             │
-          ┌────────┼────────────┐                │
-          │ merchant            │ user requests  │
-          │ ships               │ refund         │
-          ▼                     ▼                │
+                   │                            │
+          ┌────────┼────────────┐               │
+          │ merchant            │ user requests │
+          │ ships               │ refund        │
+          ▼                     ▼               │
      ┌─────────┐         ┌───────────┐          │
      │ SHIPPED │         │ REFUNDING │          │
      └────┬────┘         └─────┬─────┘          │
-          │                    │                 │
-          │ customer           │ refund          │
-          │ confirms           │ processed       │
-          │ receipt            ▼                 │
-          ▼              ┌──────────┐            │
-    ┌───────────┐        │ REFUNDED │            │
-    │ COMPLETED │        └──────────┘            │
-    └─────┬─────┘                                │
-          │ user requests                        │
-          │ return/refund                        │
-          │ (within window)                      │
-          ▼                                      │
-    ┌───────────┐                                │
-    │ REFUNDING │────────► REFUNDED              │
-    └───────────┘                                │
+          │                    │                │
+          │ customer           │ refund         │
+          │ confirms           │ processed      │
+          │ receipt            ▼                │
+          ▼              ┌──────────┐           │
+    ┌───────────┐        │ REFUNDED │           │
+    │ COMPLETED │        └──────────┘           │
+    └─────┬─────┘                               │
+          │ user requests                       │
+          │ return/refund                       │
+          │ (within window)                     │
+          ▼                                     │
+    ┌───────────┐                               │
+    │ REFUNDING │────────► REFUNDED             │
+    └───────────┘                               │
 ```
 
 ### Key Transitions Summary
